@@ -9,7 +9,8 @@ let project = Project(
             product: .framework,
             bundleId: "juhui.Gongsamo-iOS.DesignSystem",
             deploymentTargets: .iOS("26.5"),
-            sources: ["Sources/**"]
+            sources: ["Sources/**"],
+            resources: ["Resources/**"]
         )
     ]
 )
