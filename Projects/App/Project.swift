@@ -24,7 +24,10 @@ let project = Project(
                 "UILaunchScreen": [:]
             ]),
             sources: ["Sources/**"],
-            resources: ["Resources/**"]
+            resources: ["Resources/**"],
+            dependencies: [
+                .project(target: "DesignSystem", path: "../Modules/DesignSystem")
+            ]
         )
     ]
 )
