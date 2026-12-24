@@ -46,6 +46,29 @@ final class AppCoordinator {
             let isDuplicated = usedAccountIds.contains(accountId.lowercased())
             signUpViewController?.showAccountIdValidation(isDuplicated ? .duplicated : .available)
         }
+        signUpViewController.onNext = { [weak self] in
+            self?.showSignUpProfile()
+        }
         navigationController.pushViewController(signUpViewController, animated: true)
+    }
+
+    private func showSignUpProfile() {
+        let profileViewController = SignUpProfileViewController()
+        profileViewController.onBack = { [weak self] in
+            self?.navigationController.popViewController(animated: true)
+        }
+        profileViewController.onCheckNickname = { [weak profileViewController] nickname in
+            // 서버 연동 전 임시 동작. API 연동 시 닉네임 확인 요청으로 교체한다.
+            let usedNicknames = ["공사모", "admin"]
+            let unavailableNicknames = ["운영자", "관리자"]
+            if usedNicknames.contains(nickname.lowercased()) {
+                profileViewController?.showNicknameValidation(.duplicated)
+            } else if unavailableNicknames.contains(nickname) {
+                profileViewController?.showNicknameValidation(.unavailable)
+            } else {
+                profileViewController?.showNicknameValidation(.available)
+            }
+        }
+        navigationController.pushViewController(profileViewController, animated: true)
     }
 }
