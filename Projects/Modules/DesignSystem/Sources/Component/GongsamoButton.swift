@@ -3,6 +3,7 @@ import UIKit
 public final class GongsamoButton: UIButton {
 
     public static let height: CGFloat = 47
+    private static let highlightedAlpha: CGFloat = 0.7
 
     public init(title: String) {
         super.init(frame: .zero)
@@ -13,6 +14,14 @@ public final class GongsamoButton: UIButton {
     @available(*, unavailable)
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
+    }
+
+    public override var isHighlighted: Bool {
+        didSet {
+            UIView.animate(withDuration: 0.15, delay: 0, options: [.allowUserInteraction, .beginFromCurrentState]) {
+                self.alpha = self.isHighlighted ? Self.highlightedAlpha : 1
+            }
+        }
     }
 
     private func configure() {
