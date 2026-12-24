@@ -179,6 +179,10 @@ public final class SignUpViewController: UIViewController {
 
     @objc private func nextButtonTapped() {
         view.endEditing(true)
+        guard Self.isValidEmail(emailTextField.text ?? "") else {
+            showEmailInvalidMessage(true)
+            return
+        }
         onNext?()
     }
 
