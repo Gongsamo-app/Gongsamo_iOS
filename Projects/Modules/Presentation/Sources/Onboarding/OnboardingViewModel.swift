@@ -11,15 +11,18 @@ public final class OnboardingViewModel {
 
     @Published public private(set) var phase: Phase = .initial
 
+    private static let noticeDelay: TimeInterval = 1
+    private static let buttonDelay: TimeInterval = 2.5
+
     private var cancellables = Set<AnyCancellable>()
 
     public init() {}
 
     public func start() {
         let showNotice = Just(Phase.noticeVisible)
-            .delay(for: .seconds(2), scheduler: DispatchQueue.main)
+            .delay(for: .seconds(Self.noticeDelay), scheduler: DispatchQueue.main)
         let showButton = Just(Phase.buttonVisible)
-            .delay(for: .seconds(2.6), scheduler: DispatchQueue.main)
+            .delay(for: .seconds(Self.buttonDelay), scheduler: DispatchQueue.main)
 
         showNotice
             .merge(with: showButton)

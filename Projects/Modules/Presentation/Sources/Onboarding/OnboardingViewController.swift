@@ -66,7 +66,7 @@ public final class OnboardingViewController: UIViewController {
         size: CGSize(width: 206, height: 150),
         cornerRadius: 70,
         color: UIColor.Background.noticeGlow,
-        blurRadius: 8.35
+        blurRadius: 20
     )
 
     private let noticeLabel: UILabel = {
@@ -126,7 +126,7 @@ public final class OnboardingViewController: UIViewController {
 
     private func setUpLayout() {
         let safeArea = view.safeAreaLayoutGuide
-        let glowPadding = GlowView.contentPadding
+        let glowPadding = noticeGlowView.contentPadding
 
         NSLayoutConstraint.activate([
             logoContainerView.topAnchor.constraint(equalTo: safeArea.topAnchor, constant: 65),
@@ -141,6 +141,7 @@ public final class OnboardingViewController: UIViewController {
 
             titleLabel.centerXAnchor.constraint(equalTo: logoContainerView.centerXAnchor),
             titleLabel.centerYAnchor.constraint(equalTo: logoContainerView.centerYAnchor),
+            titleLabel.heightAnchor.constraint(equalToConstant: 80),
 
             welcomeStackView.topAnchor.constraint(equalTo: safeArea.topAnchor, constant: 306),
             welcomeStackView.centerXAnchor.constraint(equalTo: view.centerXAnchor),
