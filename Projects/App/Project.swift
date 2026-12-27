@@ -26,7 +26,8 @@ let project = Project(
             sources: ["Sources/**"],
             resources: ["Resources/**"],
             dependencies: [
-                .project(target: "DesignSystem", path: "../Modules/DesignSystem")
+                .project(target: "DesignSystem", path: "../Modules/DesignSystem"),
+                .project(target: "Presentation", path: "../Modules/Presentation")
             ]
         )
     ]
